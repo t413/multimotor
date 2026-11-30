@@ -167,7 +167,7 @@ bool RobStrideDriver::handleIncoming(uint32_t id, uint8_t const* data, uint8_t l
         lastStatus_.velocity = uintToFloat(vel_int, -scaleVMax_, scaleVMax_, 16);
         lastStatus_.torque = uintToFloat(torque_int, -scaleTMax_, scaleTMax_, 16);
         lastStatus_.temperature = (float)temp_int / 10.0f;
-        lastStatus_.mode = (runmode == 0) ? MotorMode::Disabled : (runmode == 1) ? MotorMode::Position : (runmode == 2) ? MotorMode::Speed : (runmode == 3) ? MotorMode::Current : MotorMode::Unknown;
+        lastStatus_.mode = (runmode == 0) ? MotorMode::Disabled : lastSentMode_;
         lastStatusTime_ = now;
 
     } else if (cmd == RSCmd::ErrorFeedback) {
